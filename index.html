@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌌 FISIKA HUB SMA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #dbeafe, #f0f9ff);
+    }
+
+    .glitter {
+      font-size: 2.5rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #0284c7, #7dd3fc, #38bdf8, #0284c7);
+      background-size: 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glitterMove 4s infinite linear;
+    }
+
+    @keyframes glitterMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    button {
+      transition: all 0.3s ease-in-out;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-4 bg-sky-400 shadow-md">
+    <div class="font-extrabold text-2xl text-white tracking-wide drop-shadow-lg">
+      🌌 FISIKA HUB SMA
+    </div>
+    <div class="flex space-x-4 text-white font-medium">
+      <button onclick="showPanduan()" class="hover:text-yellow-200">Panduan</button>
+      <a href="https://www.instagram.com/fredy_takalamingan/?hl=id" target="_blank" class="hover:text-yellow-200">Kontak Admin</a>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main id="mainMenu" class="flex flex-col items-center justify-center flex-grow text-center p-8 space-y-6">
+    <h1 class="glitter">Selamat Datang di FISIKA HUB SMA</h1>
+    <p class="text-gray-700 max-w-xl">Eksplorasi konsep-konsep fisika melalui bahan ajar, video, dan animasi interaktif yang membuat belajar menjadi menyenangkan dan bermakna!</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+      <button onclick="showSubmenu('bahanAjar')" class="bg-white hover:bg-sky-200 p-6 rounded-2xl shadow-md font-semibold">📘 Bahan Ajar</button>
+      <button onclick="showSubmenu('video')" class="bg-white hover:bg-sky-200 p-6 rounded-2xl shadow-md font-semibold">🎥 Video</button>
+      <button onclick="showSubmenu('animasi')" class="bg-white hover:bg-sky-200 p-6 rounded-2xl shadow-md font-semibold">💫 Animasi Fisika</button>
+    </div>
+  </main>
+
+  <!-- Submenu Section -->
+  <section id="submenuSection" class="hidden flex-col items-center justify-center flex-grow text-center p-8 space-y-4">
+    <h2 id="submenuTitle" class="text-2xl font-bold text-gray-900"></h2>
+    <div id="submenuItems" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6"></div>
+    <button onclick="goBack()" class="mt-6 px-4 py-2 bg-sky-400 text-white rounded-lg hover:bg-sky-500 shadow-md">⬅️ Kembali ke Menu Awal</button>
+  </section>
+
+  <!-- Panduan -->
+  <section id="panduanSection" class="hidden flex flex-col items-center justify-center flex-grow text-center p-8">
+    <div class="bg-white p-6 rounded-2xl shadow-lg max-w-2xl">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900">Panduan Penggunaan Website</h2>
+      <p class="text-gray-700 mb-2">Silakan pilih menu sesuai kebutuhan Anda dalam pembelajaran fisika:</p>
+      <ul class="text-gray-700 text-left list-disc list-inside">
+        <li><strong>Bahan Ajar:</strong> Materi disajikan dalam bentuk file PDF yang dapat diunduh.</li>
+        <li><strong>Video:</strong> Kumpulan video pembelajaran untuk memperjelas konsep-konsep fisika. <span class="text-sky-600 font-semibold">Untuk memutar video, silakan klik judul yang ada.</span></li>
+        <li><strong>Animasi Fisika:</strong> Simulasi interaktif yang memvisualisasikan fenomena fisika secara menarik.</li>
+      </ul>
+      <button onclick="goBack()" class="mt-6 px-4 py-2 bg-sky-400 text-white rounded-lg hover:bg-sky-500 shadow-md">⬅️ Kembali ke Menu Awal</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-sky-400 text-center p-4 text-white text-sm mt-auto">
+    <p>Desain oleh <strong>Fredynandus Takalamingan</strong></p>
+    <p>
+      <a href="https://www.facebook.com/fre.takalamingan" target="_blank" class="hover:text-yellow-200">Facebook Admin</a> |
+      <a href="https://www.instagram.com/fredy_takalamingan/?hl=id" target="_blank" class="hover:text-yellow-200">Instagram Admin</a>
+    </p>
+    <p class="mt-3 italic text-yellow-100">
+      “Seperti energi yang tak pernah hilang, semangat belajar fisika juga tak akan lenyap — hanya berubah dari satu bentuk ke bentuk yang lebih bermakna.”
+    </p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const mainMenu = document.getElementById('mainMenu');
+    const panduanSection = document.getElementById('panduanSection');
+    const submenuSection = document.getElementById('submenuSection');
+    const submenuTitle = document.getElementById('submenuTitle');
+    const submenuItems = document.getElementById('submenuItems');
+
+    function showPanduan() {
+      mainMenu.classList.add('hidden');
+      panduanSection.classList.remove('hidden');
+      submenuSection.classList.add('hidden');
+    }
+
+    function showSubmenu(type) {
+      mainMenu.classList.add('hidden');
+      panduanSection.classList.add('hidden');
+      submenuSection.classList.remove('hidden');
+
+      if (type === 'bahanAjar') {
+        submenuTitle.textContent = '📘 Bahan Ajar';
+        submenuItems.innerHTML = `
+          <button onclick="showMateriKelasX()" class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold">Kelas X</button>
+          <button class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold">Kelas XI</button>
+          <button class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold">Kelas XII</button>
+        `;
+      } 
+      else if (type === 'video') {
+        submenuTitle.textContent = '🎥 Video Pembelajaran';
+        submenuItems.innerHTML = `
+          <p class="text-gray-600 col-span-3 italic">Untuk memutar video, silakan klik judul yang ada.</p>
+          <div class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold text-left col-span-3">
+            <h3 class="text-lg font-bold text-sky-700 mb-2">🔹 Konsep Gaya dan Hukum Newton</h3>
+            <ul class="list-disc ml-6 space-y-1 text-gray-700">
+              <li><a href="https://youtu.be/19ltugry5PA" target="_blank" class="text-sky-600 hover:underline">Mengenal Konsep Gaya Normal, Gaya Berat, dan Gaya Gesek</a></li>
+              <li><a href="https://youtu.be/IVLLolHLUw8" target="_blank" class="text-sky-600 hover:underline">Memahami Konsep Hukum Newton</a></li>
+              <li><a href="https://youtu.be/pxnL3mKp0-k" target="_blank" class="text-sky-600 hover:underline">Pembahasan Soal Hukum II Newton</a></li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold text-left col-span-3">
+            <h3 class="text-lg font-bold text-sky-700 mb-2">🔹 Listrik dan Mekanika</h3>
+            <ul class="list-disc ml-6 space-y-1 text-gray-700">
+              <li><a href="https://youtu.be/rQnOendS1gg" target="_blank" class="text-sky-600 hover:underline">Hukum Ohm</a></li>
+              <li><a href="https://youtu.be/IyzIXtXjc2Q" target="_blank" class="text-sky-600 hover:underline">Penyelesaian Soal Titik Berat</a></li>
+              <li><a href="https://youtu.be/3OM_zGZH6FE" target="_blank" class="text-sky-600 hover:underline">Perbedaan Jarak dan Perpindahan</a></li>
+            </ul>
+          </div>
+        `;
+      } 
+      else if (type === 'animasi') {
+        submenuTitle.textContent = '💫 Animasi Fisika';
+        submenuItems.innerHTML = `<p class="text-gray-600">Konten animasi akan segera tersedia.</p>`;
+      }
+    }
+
+    function showMateriKelasX() {
+      submenuTitle.textContent = "📘 Bahan Ajar Kelas X - Materi Pengukuran";
+      submenuItems.innerHTML = `
+        <a href="https://drive.google.com/file/d/1K0-U6BE-IDKI9emBNgL0hyaOHiJ_sg91/view?usp=drive_link" target="_blank" class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold block">Besaran, Satuan, dan Dimensi</a>
+        <a href="https://drive.google.com/file/d/1anx3hIf4J-V3C-8Lf3XGyR3vzIx27MxS/view?usp=drive_link" target="_blank" class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold block">Alat Ukur</a>
+        <a href="https://drive.google.com/file/d/1MZ8MO2Qng38ZCuqBvuEv9jwKGOEjdelg/view?usp=drive_link" target="_blank" class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold block">Jangka Sorong</a>
+        <a href="https://drive.google.com/file/d/13XVPVJJMr8cCnxEj_MfIzdhj03mzsozp/view?usp=drive_link" target="_blank" class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold block">Mikrometer Sekrup</a>
+        <a href="https://drive.google.com/file/d/12kAiKUDoff-x_4Al9NQNSV7wJu1wHaEd/view?usp=drive_link" target="_blank" class="bg-white p-6 rounded-2xl shadow-md hover:bg-sky-200 font-semibold block">Angka Penting</a>
+      `;
+    }
+
+    function goBack() {
+      mainMenu.classList.remove('hidden');
+      panduanSection.classList.add('hidden');
+      submenuSection.classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>
